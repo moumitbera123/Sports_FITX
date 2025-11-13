@@ -1,7 +1,7 @@
-// src/navigation/types.ts
+// Backward compatibility - use constants/navigation.ts instead
 export type RootStackParamList = {
-  Main: undefined; // Bottom tabs
- ProductsDetail: { productId: number } | undefined;
+  Main: undefined;
+  ProductsDetail: { productId: number } | undefined;
 };
 
 export type BottomTabParamList = {
