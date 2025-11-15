@@ -10,6 +10,16 @@ export const NAVIGATION = {
   PRODUCTS: 'Products',
   PROFILE: 'Profile',
   PRODUCTS_DETAIL: 'ProductsDetail',
+  
+  // Profile Screens
+  MY_ORDERS: 'MyOrders',
+  WISHLIST: 'Wishlist',
+  PROMOTIONS: 'Promotions',
+  ADDRESSES: 'Addresses',
+  PAYMENT: 'Payment',
+  SETTINGS: 'Settings',
+  SUPPORT: 'Support',
+  ABOUT: 'About',
 };
 
 export type RootStackParamList = {
@@ -28,6 +38,16 @@ export type RootStackParamList = {
     categoryName?: string;
     isCategory?: boolean;
   };
+  
+  // Profile Screens
+  MyOrders: undefined;
+  Wishlist: undefined;
+  Promotions: undefined;
+  Addresses: undefined;
+  Payment: undefined;
+  Settings: undefined;
+  Support: undefined;
+  About: undefined;
 };
 
 export type BottomTabParamList = {

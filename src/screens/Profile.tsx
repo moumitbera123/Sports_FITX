@@ -16,7 +16,7 @@ import { Button } from '../components/Common';
 
 type ProfileScreenProps = BottomTabScreenProps<BottomTabParamList, 'Profile'>;
 
-const Profile: React.FC<ProfileScreenProps> = () => {
+const Profile: React.FC<ProfileScreenProps> = ({ navigation }) => {
   const { user, logout } = useAuthStore();
 
   const handleLogout = async () => {
@@ -34,14 +34,14 @@ const Profile: React.FC<ProfileScreenProps> = () => {
   ];
 
   const menuItems = [
-    { id: 1, icon: '📦', title: 'My Orders', subtitle: 'View your order history' },
-    { id: 2, icon: '❤️', title: 'Wishlist', subtitle: 'Your saved items' },
-    { id: 3, icon: '🎁', title: 'Promotions', subtitle: 'Current offers & deals' },
-    { id: 4, icon: '🏪', title: 'Addresses', subtitle: 'Manage delivery addresses' },
-    { id: 5, icon: '💳', title: 'Payment', subtitle: 'Manage payment methods' },
-    { id: 6, icon: '⚙️', title: 'Settings', subtitle: 'App preferences' },
-    { id: 7, icon: '📞', title: 'Support', subtitle: 'Help & customer service' },
-    { id: 8, icon: 'ℹ️', title: 'About', subtitle: 'About Sports FitX' },
+    { id: 1, icon: '📦', title: 'My Orders', subtitle: 'View your order history', screen: 'MyOrders' },
+    { id: 2, icon: '❤️', title: 'Wishlist', subtitle: 'Your saved items', screen: 'Wishlist' },
+    { id: 3, icon: '🎁', title: 'Promotions', subtitle: 'Current offers & deals', screen: 'Promotions' },
+    { id: 4, icon: '🏪', title: 'Addresses', subtitle: 'Manage delivery addresses', screen: 'Addresses' },
+    { id: 5, icon: '💳', title: 'Payment', subtitle: 'Manage payment methods', screen: 'Payment' },
+    { id: 6, icon: '⚙️', title: 'Settings', subtitle: 'App preferences', screen: 'Settings' },
+    { id: 7, icon: '📞', title: 'Support', subtitle: 'Help & customer service', screen: 'Support' },
+    { id: 8, icon: 'ℹ️', title: 'About', subtitle: 'About Sports FitX', screen: 'About' },
   ];
 
   return (
@@ -88,7 +88,14 @@ const Profile: React.FC<ProfileScreenProps> = () => {
 
           <View style={styles.menuGrid}>
             {menuItems.map((item) => (
-              <TouchableOpacity key={item.id} style={styles.menuItem}>
+              <TouchableOpacity 
+                key={item.id} 
+                style={styles.menuItem}
+                onPress={() => {
+                  // Navigate to the respective screen
+                  navigation.navigate(item.screen as any, { screen: item.screen });
+                }}
+              >
                 <View style={styles.menuItemContent}>
                   <Text style={styles.menuItemIcon}>{item.icon}</Text>
                   <View style={styles.menuItemText}>

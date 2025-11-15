@@ -10,6 +10,16 @@ import { useAuthStore } from '../store';
 import { SplashScreen, OTPSignupScreen, OTPVerificationScreen } from '../screens/Auth';
 import ProductsDetail from '../screens/DetailsScreen/ProductsDetail';
 
+// Profile Screens
+import MyOrders from '../screens/Profile/MyOrders';
+import Wishlist from '../screens/Profile/Wishlist';
+import Promotions from '../screens/Profile/Promotions';
+import Addresses from '../screens/Profile/Addresses';
+import Payment from '../screens/Profile/Payment';
+import Settings from '../screens/Profile/Settings';
+import Support from '../screens/Profile/Support';
+import About from '../screens/Profile/About';
+
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const AuthStack = () => {
@@ -35,6 +45,16 @@ const AppStack = () => {
     >
       <Stack.Screen name="Main" component={BottomTabNavigator} />
       <Stack.Screen name="ProductsDetail" component={ProductsDetail} />
+      
+      {/* Profile Screens */}
+      <Stack.Screen name="MyOrders" component={MyOrders} />
+      <Stack.Screen name="Wishlist" component={Wishlist} />
+      <Stack.Screen name="Promotions" component={Promotions} />
+      <Stack.Screen name="Addresses" component={Addresses} />
+      <Stack.Screen name="Payment" component={Payment} />
+      <Stack.Screen name="Settings" component={Settings} />
+      <Stack.Screen name="Support" component={Support} />
+      <Stack.Screen name="About" component={About} />
     </Stack.Navigator>
   );
 };

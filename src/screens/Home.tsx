@@ -7,7 +7,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Dimensions,
-  ImageBackground,
+  Image,
   SafeAreaView,
 } from 'react-native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
@@ -60,32 +60,32 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header / Hero Banner */}
-        <View style={styles.bannerContainer}>
-          <ImageBackground
-            source={{ uri: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Zm9vdGJhbGx8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=900' }}
-            style={styles.banner}
-            imageStyle={{ borderRadius: 16 }}
-          >
-            <View style={styles.bannerOverlay}>
-              <View style={styles.heroCentered}>
-                <Text style={styles.bannerTitle}>Welcome to Sports Fitx</Text>
-                <Text style={styles.bannerSubtitle}>Start your fitness journey — shop smart, train better.</Text>
+      {/* ---------------------- PROFESSIONAL STICKY HEADER ---------------------- */}
+      <View style={styles.stickyHeader}>
+        <View style={styles.headerWrapper}>
+          {/* Logo Section */}
+          <View style={styles.logoSection}>
+            <Image
+              source={require('../assets/images/logo-removebg-preview.png')}
+              style={styles.headerLogo}
+            />
+          </View>
 
-                <TouchableOpacity
-                  activeOpacity={0.9}
-                  style={styles.ctaButton}
-                  onPress={() => navigation.navigate('Products')}
-                >
-                  <Text style={styles.ctaButtonText}>Shop Now</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </ImageBackground>
+          {/* Text Section */}
+          <View style={styles.headerTextSection}>
+            <Text style={styles.headerTitle}>Hi, John</Text>
+            <Text style={styles.headerSubtitle}>Welcome to Sports Fitx</Text>
+          </View>
+
+          {/* Action Section */}
+          <TouchableOpacity style={styles.headerAction}>
+            <Text style={styles.headerActionText}>🔔</Text>
+          </TouchableOpacity>
         </View>
+      </View>
 
-        {/* Quick Stats */}
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* ---------------------- Stats Section ---------------------- */}
         <View style={styles.statsContainer}>
           <View style={[styles.statCard, { backgroundColor: '#FFE5E5' }]}>
             <Text style={styles.statEmoji}>🔥</Text>
@@ -104,7 +104,7 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Categories Section */}
+        {/* ---------------------- Categories ---------------------- */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Categories</Text>
@@ -129,7 +129,7 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Featured Products Section */}
+        {/* ---------------------- Featured Products ---------------------- */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Featured Products</Text>
@@ -147,7 +147,6 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
                   rootNavigation?.navigate('ProductsDetail', { productId: product.id })
                 }
               >
-                {/* Discount Badge */}
                 <View style={styles.discountBadge}>
                   <Text style={styles.discountText}>{product.discount}%</Text>
                 </View>
@@ -155,11 +154,11 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
                 <View style={styles.featuredImageContainer}>
                   <Text style={styles.featuredEmoji}>{product.emoji}</Text>
                 </View>
+
                 <Text style={styles.featuredName} numberOfLines={2}>
                   {product.name}
                 </Text>
-                
-                {/* Rating */}
+
                 <View style={styles.ratingRow}>
                   <Text style={styles.ratingEmoji}>⭐</Text>
                   <Text style={styles.ratingValue}>{product.rating}</Text>
@@ -169,7 +168,7 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
                   <Text style={styles.featuredPrice}>${product.price}</Text>
                   <Text style={styles.origPrice}>${product.originalPrice}</Text>
                 </View>
-                
+
                 <TouchableOpacity style={styles.featuredAddButton}>
                   <Text style={styles.featuredAddText}>Add</Text>
                 </TouchableOpacity>
@@ -178,7 +177,7 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Top Rated Sports Jerseys Section */}
+        {/* ---------------------- Jerseys ---------------------- */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>🏆 Top Rated Jerseys</Text>
@@ -196,7 +195,6 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
                   rootNavigation?.navigate('ProductsDetail', { productId: jersey.id, categoryName: 'Sports Jersey' })
                 }
               >
-                {/* Discount Badge */}
                 <View style={styles.discountBadge}>
                   <Text style={styles.discountText}>{jersey.discount}%</Text>
                 </View>
@@ -204,11 +202,11 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
                 <View style={styles.jerseyImageContainer}>
                   <Text style={styles.jerseyEmoji}>{jersey.emoji}</Text>
                 </View>
+
                 <Text style={styles.jerseyName} numberOfLines={2}>
                   {jersey.name}
                 </Text>
-                
-                {/* Rating with Reviews */}
+
                 <View style={styles.jerseyRatingRow}>
                   <Text style={styles.ratingEmoji}>⭐</Text>
                   <Text style={styles.ratingValue}>{jersey.rating}</Text>
@@ -219,7 +217,7 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
                   <Text style={styles.jerseyPrice}>${jersey.price}</Text>
                   <Text style={styles.origPrice}>${jersey.originalPrice}</Text>
                 </View>
-                
+
                 <TouchableOpacity style={styles.jerseyAddButton}>
                   <Text style={styles.jerseyAddEmoji}>🛒</Text>
                   <Text style={styles.jerseyAddText}>Buy</Text>
@@ -229,21 +227,6 @@ const Home: React.FC<HomeScreenProps> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Promo Banner */}
-        <View style={styles.promoBannerContainer}>
-          <View style={styles.promoBanner}>
-            <View>
-              <Text style={styles.promoTitle}>Summer Sale</Text>
-              <Text style={styles.promoDiscount}>Up to 50% OFF</Text>
-              <TouchableOpacity style={styles.promoButton}>
-                <Text style={styles.promoButtonText}>Shop Now</Text>
-              </TouchableOpacity>
-            </View>
-            <Text style={styles.promoEmoji}>🎉</Text>
-          </View>
-        </View>
-
-        {/* Bottom Spacing */}
         <View style={{ height: spacing.xl }} />
       </ScrollView>
     </SafeAreaView>
@@ -254,61 +237,77 @@ const { width } = Dimensions.get('window');
 const cardWidth = (width - spacing.lg * 2 - spacing.md) / 2;
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
     backgroundColor: colors.white,
   },
 
-  // Banner
-  bannerContainer: {
+  // ===== PROFESSIONAL STICKY HEADER STYLES =====
+  stickyHeader: {
+    backgroundColor: colors.white,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.xxxl,
+    paddingVertical: spacing.xs,
+    paddingTop: spacing.xxxl,
+    borderBottomWidth: 1,
+    borderBottomColor: '#EFEFEF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  banner: {
-    height: 200,
-    borderRadius: 16,
-    overflow: 'hidden',
-    justifyContent: 'flex-end',
-  },
-  bannerOverlay: {
-    padding: spacing.lg,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-  },
-  bannerTitle: {
-    fontSize: typography.fontSize.h2,
-    fontWeight: '700',
-    color: colors.white,
-    marginBottom: spacing.xs,
-  },
-  bannerSubtitle: {
-    fontSize: typography.fontSize.body,
-    color: colors.white,
-    opacity: 0.95,
-    textAlign: 'center',
-  },
-
-  // Simple centered hero styles
-  heroCentered: {
+  headerWrapper: {
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.md,
+  },
+  logoSection: {
+    width: 50,
+    height: 50,
+    borderRadius: 12,
+    backgroundColor: colors.primary + '12',
     justifyContent: 'center',
-    paddingVertical: spacing.lg,
+    alignItems: 'center',
+    overflow: 'hidden',
   },
-  ctaButton: {
-    backgroundColor: colors.primary,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: 999,
-    marginTop: spacing.md,
-    minWidth: 140,
+  headerLogo: {
+    width: 44,
+    height: 44,
+    resizeMode: 'contain',
+  },
+  headerTextSection: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  headerTitle: {
+    fontSize: 17,
+    fontWeight: '800',
+    color: colors.gray[900],
+    letterSpacing: 0.2,
+  },
+  headerSubtitle: {
+    fontSize: 12,
+    fontWeight: '400',
+    color: colors.gray[500],
+    marginTop: spacing.xs,
+    letterSpacing: 0.15,
+  },
+  headerAction: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: colors.primary + '15',
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  ctaButtonText: {
-    color: colors.white,
-    fontWeight: '800',
-    fontSize: 15,
+  headerActionText: {
+    fontSize: 20,
   },
 
-  // Stats
+  // NEW WELCOME BOX (removed - now in header)
+
+
   statsContainer: {
     flexDirection: 'row',
     paddingHorizontal: spacing.lg,
@@ -336,7 +335,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
 
-  // Section
   section: {
     marginVertical: spacing.lg,
   },
@@ -358,7 +356,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
-  // Categories
   categoriesGrid: {
     flexDirection: 'row',
     paddingHorizontal: spacing.lg,
@@ -387,7 +384,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
-  // Featured Products Grid (Side by Side)
   featuredGrid: {
     flexDirection: 'row',
     paddingHorizontal: spacing.lg,
@@ -467,7 +463,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  // Discount Badge
   discountBadge: {
     position: 'absolute',
     top: spacing.sm,
@@ -484,7 +479,6 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
 
-  // Jersey Section (Grid Layout)
   jerseysGrid: {
     flexDirection: 'row',
     paddingHorizontal: spacing.lg,
@@ -557,50 +551,8 @@ const styles = StyleSheet.create({
   },
   jerseyAddText: {
     color: colors.white,
-    fontSize: 12,
-    fontWeight: '700',
-  },
-
-  // Promo Banner
-  promoBannerContainer: {
-    paddingHorizontal: spacing.lg,
-    marginVertical: spacing.lg,
-  },
-  promoBanner: {
-    backgroundColor: colors.primary,
-    borderRadius: 16,
-    padding: spacing.lg,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  promoTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: colors.white,
-    marginBottom: spacing.xs,
-  },
-  promoDiscount: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: colors.white,
-    marginBottom: spacing.md,
-  },
-  promoButton: {
-    backgroundColor: colors.white,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: 8,
-    width: 100,
-    alignItems: 'center',
-  },
-  promoButtonText: {
-    color: colors.primary,
     fontWeight: '700',
     fontSize: 12,
-  },
-  promoEmoji: {
-    fontSize: 48,
   },
 });
 
